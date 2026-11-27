@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:wisata_candi_charles/data/candi_data.dart';
 import 'package:wisata_candi_charles/models/candi.dart';
 
-class MyWidget extends StatefulWidget {
-  const new({super.key});
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
 
   @override
-  State<MyWidget> createState() => _MyWidgetState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _MyWidgetState extends State<MyWidget> {
+class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

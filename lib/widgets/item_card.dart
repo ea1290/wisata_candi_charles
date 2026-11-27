@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wisata_candi_charles/models/candi.dart';
+import 'package:wisata_candi_charles/screens/detail_screen.dart';
 
 class ItemCard extends StatelessWidget {
   // TODO 1: Buat Variable
@@ -8,7 +9,15 @@ class ItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    //TODO 6 : Routing ke DetailScreen
+    return InkWell(
+      onTap: () {
+        Navigator.push(context, 
+        MaterialPageRoute(builder: (context) => DetailScreen(candi: candi)),
+        );
+      },
+    
+    child:  Card(
       //TODO 2: set parameter shape, margin dan elevation
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
       margin: EdgeInsets.all(4),
@@ -48,6 +57,7 @@ class ItemCard extends StatelessWidget {
           ),
         ],
       ),
+    ),
     );
   }
 }

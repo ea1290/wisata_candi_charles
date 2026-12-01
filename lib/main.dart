@@ -3,6 +3,7 @@ import 'package:wisata_candi_charles/screens/home_screen.dart';
 import 'package:wisata_candi_charles/screens/favorite_screen.dart';
 import 'package:wisata_candi_charles/screens/profile_screen.dart';
 import 'package:wisata_candi_charles/screens/search_screen.dart';
+import 'package:wisata_candi_charles/screens/sign_in_screen.dart';
 import 'package:wisata_candi_charles/screens/sign_up_screen.dart';
 
 
@@ -24,7 +25,13 @@ class MyApp extends StatelessWidget {
       ),
       //home: DetailScreen(candi: candiList[5]),
       // home: ProfileScreen(),
-      home: SignUpScreen()
+      home: MainScreen(),
+      initialRoute: "/",
+      routes: {
+        "/homescreen": (context) => const HomeScreen(),
+        "/sign_in": (context) => const SignInScreen(),
+        "/sign_up": (context) => const SignUpScreen(),
+      },
     );
   }
 }

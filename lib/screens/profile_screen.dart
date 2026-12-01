@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -8,23 +9,33 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  // TODO 1 : Deklarasi Varibel yang dibutuhkan
+
+  // TODO 1: Deklarasi variabel yang dibutuhkan
   bool isSignedIn = false;
-  String fullName = 'Nur Rachmat';
-  String userName = 'nurrachmat'; 
+  String fullName = 'Charles';
+  String userName = 'Charles';
   int favoriteCandiCount = 0;
 
-  //TODO 5: implementasi fungsi signIn
-  void signIn() {
-    setState(() {
-      isSignedIn = !isSignedIn;
-    });
+  // TODO 5: Implementasi fungsi signIn
+  Future<void> signIn() async {
+    final result = await Navigator.pushNamed<bool>(
+      context,
+      '/sign_in',
+    );
+
+    if (!mounted) return;
+
+    if (result == true) {
+      setState(() {
+        isSignedIn = true;
+      });
+    }
   }
 
-  //TODO 6: implementasi fungsi signOut
+  // TODO 6: Implementasi fungsi signOut
   void signOut() {
     setState(() {
-      isSignedIn = !isSignedIn;
+      isSignedIn = false;
     });
   }
 
@@ -33,23 +44,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
       body: Stack(
         children: [
+
+          // Background profile
           Container(
             height: 200,
             width: double.infinity,
             color: Colors.deepPurple,
           ),
+
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
+
             child: Column(
               children: [
-                //TODO 2 : Buat bagian ProfileHeader yang berisi gambar profile
+
+                // TODO 2: ProfileHeader yang berisi gambar profile
                 Align(
                   alignment: Alignment.topCenter,
+
                   child: Padding(
-                    padding: const EdgeInsets.only(top: 150), // 200 - 50 = 150
+                    padding: const EdgeInsets.only(top: 150),
+
                     child: Stack(
                       alignment: Alignment.bottomRight,
+
                       children: [
+
                         Container(
                           decoration: BoxDecoration(
                             border: Border.all(
@@ -58,12 +78,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             shape: BoxShape.circle,
                           ),
-                          child: CircleAvatar(
+
+                          child: const CircleAvatar(
                             radius: 50,
-                            backgroundImage:
-                                AssetImage('images/placeholder_image.png'),
+                            backgroundImage: AssetImage(
+                              'images/placeholder_image.png',
+                            ),
                           ),
                         ),
+
                         if (isSignedIn)
                           IconButton(
                             onPressed: () {},
@@ -77,104 +100,135 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ),
 
-                //TODO 3 : Buat bagian ProfileInfo yang berisi informasi profile
-                SizedBox(height: 20),
+                // TODO 3: ProfileInfo yang berisi informasi profile
+                const SizedBox(height: 20),
+
                 Divider(color: Colors.deepPurple[100]),
-                SizedBox(height: 4),
+
+                const SizedBox(height: 4),
+
+                // Informasi username
                 Row(
                   children: [
                     SizedBox(
                       width: MediaQuery.of(context).size.width / 3,
-                      child: Row(
+
+                      child: const Row(
                         children: [
                           Icon(Icons.lock, color: Colors.amber),
                           SizedBox(width: 8),
+
                           Text(
                             'Pengguna',
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),
-                          )
+                          ),
                         ],
                       ),
                     ),
+
                     Expanded(
                       child: Text(
                         ': $userName',
-                        style: TextStyle(fontSize: 18),
+                        style: const TextStyle(fontSize: 18),
                       ),
                     ),
                   ],
                 ),
-                
-                SizedBox(height: 4),
+
+                const SizedBox(height: 4),
+
                 Divider(color: Colors.deepPurple[100]),
-                SizedBox(height: 4),
+
+                const SizedBox(height: 4),
+
+                // Informasi nama
                 Row(
                   children: [
                     SizedBox(
                       width: MediaQuery.of(context).size.width / 3,
-                      child: Row(
+
+                      child: const Row(
                         children: [
                           Icon(Icons.person, color: Colors.blue),
                           SizedBox(width: 8),
+
                           Text(
                             'Nama',
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),
-                          )
+                          ),
                         ],
                       ),
                     ),
+
                     Expanded(
                       child: Text(
                         ': $fullName',
-                        style: TextStyle(fontSize: 18),
+                        style: const TextStyle(fontSize: 18),
                       ),
                     ),
                   ],
                 ),
-                
-                SizedBox(height: 4),
+
+                const SizedBox(height: 4),
+
                 Divider(color: Colors.deepPurple[100]),
-                SizedBox(height: 4),
+
+                const SizedBox(height: 4),
+
+                // Informasi jumlah favorite
                 Row(
                   children: [
                     SizedBox(
                       width: MediaQuery.of(context).size.width / 3,
-                      child: Row(
+
+                      child: const Row(
                         children: [
                           Icon(Icons.favorite, color: Colors.red),
                           SizedBox(width: 8),
+
                           Text(
                             'Favorite',
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),
-                          )
+                          ),
                         ],
                       ),
                     ),
+
                     Expanded(
                       child: Text(
                         ': $favoriteCandiCount',
-                        style: TextStyle(fontSize: 18),
+                        style: const TextStyle(fontSize: 18),
                       ),
                     ),
                   ],
                 ),
-                
-                //TODO 4 : Buat bagian ProfileAction yang berisi tombol Sign In dan Sign Outs
-                SizedBox(height: 4),
+
+                // TODO 4: ProfileAction
+                const SizedBox(height: 4),
+
                 Divider(color: Colors.deepPurple[100]),
-                SizedBox(height: 20),
+
+                const SizedBox(height: 20),
+
+                // Tombol Sign In dan Sign Out
                 isSignedIn
-                    ? TextButton(onPressed: signOut, child: Text('Sign Out'))
-                    : TextButton(onPressed: signIn, child: Text('Sign In')),
+                    ? TextButton(
+                        onPressed: signOut,
+                        child: const Text('Sign Out'),
+                      )
+                    : TextButton(
+                        onPressed: signIn,
+                        child: const Text('Sign In'),
+                      ),
               ],
             ),
           ),
